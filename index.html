@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahil | Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --blue: #BDEBFA;
+            --teal: #75C9D8;
+            --cream: #F5FAFF;
+            --yellow: #F5E7A8;
+            --dark: #376477;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* SNOW */
+
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: white;
+            animation: snowfall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .ice-decoration {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            font-size: 45px;
+            color: #75C9D8;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        /* GENERAL */
+
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 45px;
+            color: #7598A7;
+        }
+
+        /* HOME */
+
+        #home {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(135deg, #BDEBFA, #F5FAFF, #F5E7A8);
+        }
+
+        .home-text {
+            max-width: 600px;
+        }
+
+        .home-text h3 {
+            font-size: 22px;
+            color: #5CAFC2;
+        }
+
+        .home-text h1 {
+            font-size: 55px;
+            margin: 12px 0;
+            font-weight: 800;
+        }
+
+        .home-text p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .home-text button {
+            margin-top: 25px;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 30px;
+            background: var(--teal);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .home-image img {
+            width: 300px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 45% 45% 30% 30%;
+            border: 9px solid white;
+            box-shadow: 0 10px 30px #75C9D855;
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: white;
+        }
+
+        .about-card {
+            max-width: 850px;
+            margin: auto;
+            background: var(--cream);
+            padding: 35px;
+            border-radius: 25px;
+            line-height: 2;
+            box-shadow: 0 5px 20px #75C9D822;
+        }
+
+        /* HOBBY */
+
+        #hobby {
+            background: #EAF8FC;
+        }
+
+        .hobby-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .hobby-card {
+            background: white;
+            padding: 35px 20px;
+            border-radius: 25px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .hobby-card .emoji {
+            font-size: 45px;
+        }
+
+        /* EDUCATION */
+
+        #education {
+            background: white;
+        }
+
+        .education-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .education-card {
+            background: #F0FAFD;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #75C9D822;
+            transition: 0.3s;
+        }
+
+        .education-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .education-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .education-info {
+            padding: 22px;
+            text-align: center;
+        }
+
+        .education-info h3 {
+            color: #4B9EB3;
+            margin-bottom: 10px;
+        }
+
+        /* ACHIEVEMENT */
+
+        #achievement {
+            background: linear-gradient(135deg, #EAF8FC, #FFF9E9);
+        }
+
+        .achievement-card {
+            max-width: 550px;
+            margin: auto;
+            text-align: center;
+            background: white;
+            padding: 50px 25px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px #75C9D822;
+        }
+
+        .achievement-card .trophy {
+            font-size: 65px;
+        }
+
+        /* CONTACT */
+
+        #contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact-card {
+            max-width: 500px;
+            margin: auto;
+            padding: 35px;
+            background: #F0FAFD;
+            border-radius: 25px;
+            line-height: 2.5;
+        }
+
+        .contact-card a {
+            color: #4B9EB3;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #75C9D8;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 13px;
+            }
+
+            #home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 60px;
+            }
+
+            .home-text h1 {
+                font-size: 38px;
+            }
+
+            .home-image img {
+                width: 230px;
+                height: 270px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div id="snow-container"></div>
+<div class="ice-decoration">❄</div>
+
+<!-- NAVBAR -->
+
+<header>
+
+    <div class="logo">
+        <span>❄</span> Rahil's Portfolio
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#hobby">Hobby</a>
+        <a href="#education">Education</a>
+        <a href="#achievement">Achievement</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HOME -->
+
+
+<section id="home">
+
+    <div class="home-decoration">
+        ❄
+    </div>
+
+    <div class="home-text">
+
+        <span class="welcome-tag">
+            ❄ WELCOME TO MY LITTLE WORLD
+        </span>
+
+        <h3>Hai, aku</h3>
+
+        <h1>Lisma Rahil <span>♡</span></h1>
+
+        <h2>Dream • Explore • Create</h2>
+
+        <p>
+            Every little moment tells a story.
+            Welcome to my personal space where
+            I share my journey, memories,
+            dreams, and everything about me.
+        </p>
+
+        <button onclick="exploreStory()">
+            Explore My Story ♡
+        </button>
+
+    </div>
+
+    <div class="home-image">
+
+       <div class="profile-placeholder">
+    <img src="img/rahil.jpeg" alt="Foto Rahil">
+    <p>My Little World</p>
+    </div>
+
+        <div class="floating-star">✦</div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT ME -->
+
+<section id="about" class="about-section">
+
+    <div class="about-heading">
+        <span>❄ MY LITTLE WORLD ❄</span>
+        <h2>A Little Story About Me</h2>
+        <p>Every person has a story, and this is mine ♡</p>
+    </div>
+
+    <div class="about-container">
+
+        <!-- OVAL PHOTO -->
+
+        <div class="about-photo">
+
+            <div class="oval-frame">
+                
+                <div class="photo-placeholder">
+        <img src="img/rahil-2.jpeg" alt="My Potrait">
+                    <span>❄</span>
+                    <p>My Portrait</p>
+                </div>
+            </div>
+
+            <div class="about-star star-one">✦</div>
+            <div class="about-star star-two">✧</div>
+            <div class="about-star star-three">❄</div>
+
+        </div>
+
+        <!-- ABOUT STORY -->
+
+        <div class="about-content">
+
+            <span class="about-label">
+                HELLO, NICE TO MEET YOU!
+            </span>
+
+            <h2>Hi, aku Rahil! ♡</h2>
+
+            <p>
+                Aku adalah seseorang yang senang mempelajari hal-hal baru, mencoba berbagai pengalaman, dan menciptakan kenangan indah.
+            </p>
+
+            <p>
+                Aku percaya bahwa setiap momen kecil merupakan bagian dari cerita yang lebih besar. Melalui website ini, aku ingin berbagi perjalanan hidupku, impian-impianku, dan sosok diriku yang sedang terus bertumbuh.
+            </p>
+
+            <div class="about-quote">
+                "Growing, dreaming, and becoming
+                the best version of myself." ✧
+            </div>
+
+            <div class="about-signature">
+                With love, Rahil ♡
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOBBY -->
+
+<section id="hobby">
+
+    <h2 class="section-title">My Hobbies ☁</h2>
+
+    <p class="section-subtitle">
+        Little things that make me happy
+    </p>
+
+    <div class="hobby-container">
+
+        <div class="hobby-card">
+            <div class="emoji">🎧</div>
+            <h3>Listening to Music</h3>
+            <p>Enjoying my favorite songs.</p>
+        </div>
+
+        <div class="hobby-card">
+            <div class="emoji">📸</div>
+            <h3>Taking Photos</h3>
+            <p>Capturing beautiful moments.</p>
+        </div>
+
+        <div class="hobby-card">
+            <div class="emoji">💻</div>
+            <h3>Technology</h3>
+            <p>Exploring the digital world.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <h2 class="section-title">My Education 🎓</h2>
+
+    <p class="section-subtitle">
+        Every journey has its own beautiful story
+    </p>
+
+    <div class="education-container">
+
+        <div class="education-card">
+            <img src="img/tk.jpg" alt="Foto TK">
+            <div class="education-info">
+                <h3>Kindergarten</h3>
+                <p>TK Budi Asih 4</p>
+            </div>
+        </div>
+
+        <div class="education-card">
+            <img src="img/sd.jpg" alt="Foto SD">
+            <div class="education-info">
+                <h3>Elementary School</h3>
+                <p>SD Sinarjati 1</p>
+            </div>
+        </div>
+
+        <div class="education-card">
+            <img src="img/smp(2).jpg" alt="Foto SMP">
+            <div class="education-info">
+                <h3>Junior High School</h3>
+                <p>SMP Prakarya</p>
+            </div>
+        </div>
+
+        <div class="education-card">
+            <img src="img/smk.jpg" alt="Foto SMK">
+            <div class="education-info">
+                <h3>Vocational High School</h3>
+                <p>SMK Negeri 1 Majalengka</p>
+                <p>Rekayasa Perangkat Lunak</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ACHIEVEMENT -->
+
+<section id="achievement">
+
+    <h2 class="section-title">My Achievements 🏆</h2>
+
+    <p class="section-subtitle">
+        Every little achievement matters
+    </p>
+
+    <div class="achievement-container">
+
+    <!-- ACHIEVEMENT 1 -->
+    <div class="achievement-card">
+        
+        <h3>Green Generation Bereaksi</h3>
+        <p>
+            Participated in a regional environmental
+            clean-up event across Majalengka.
+        </p>
+        <span>Environmental Activity • 2026</span>
+    </div>
+
+    <!-- ACHIEVEMENT 2 -->
+    <div class="achievement-card">
+        <div class="trophy">🌟</div>
+        <h3>Organizational Experience</h3>
+        <p>
+            Became part of DP during my
+            junior high school years.
+        </p>
+        <span>Organization Experience</span>
+    </div>
+
+    <!-- ACHIEVEMENT 3 -->
+    <div class="achievement-card">
+        <div class="trophy">📖</div>
+        <h3>Qur'an & Hadith Memorization</h3>
+        <p>
+            Graduated from junior high school
+            with 2 Juz of Qur'an and
+            42 Hadith Arba'in memorized.
+        </p>
+        <span>Graduation Achievement</span>
+    </div>
+
+</div>
+    <!-- ACHIEVEMENT 4 -->
+<div class="achievement-card">
+    <div class="trophy">🎖️</div>
+    <h3>Ketarunaan Certificate</h3>
+    <p>
+        Successfully completed the
+        Basic Cadet Training Program
+        and received Balok 1 certificate.
+    </p>
+    <span>Vocational School Achievement</span>
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title">Let's Connect! 💌</h2>
+
+    <p class="section-subtitle">
+        Let's be friends and stay connected!
+    </p>
+
+    <div class="contact-card">
+
+        <a href="https://www.instagram.com/itz.rahill?avpt=MXhucTA3YjZlZzM0eg%3D%3D&utm_source=qr"
+           target="_blank"
+           class="social-link">
+
+            <span>📸</span>
+            <div>
+                <h3>Instagram</h3>
+                <p>@itz.rahill</p>
+            </div>
+
+        </a>
+
+        <a href="https://wa.me/6285352915195"
+           target="_blank"
+           class="social-link">
+
+            <span>💬</span>
+            <div>
+                <h3>WhatsApp</h3>
+                <p>Let's chat with me!</p>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>Made with ♡ by Rahil | 2026</p>
+    <p>❄ Let your dreams sparkle like snow ❄</p>
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
