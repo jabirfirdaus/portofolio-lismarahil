@@ -1,48 +1,28 @@
-// ===================================
-// FROZEN PORTFOLIO - RAHIL
-// ===================================
-
-// SNOW ANIMATION
-
 const snowContainer = document.getElementById("snow-container");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function createSnowflake() {
-  const snow = document.createElement("div");
+if (snowContainer && !prefersReducedMotion) {
+  function createSnowflake() {
+    const snowflake = document.createElement("span");
+    const lifetime = Math.random() * 5000 + 6000;
 
-  snow.classList.add("snowflake");
+    snowflake.className = "snowflake";
+    snowflake.textContent = "❄";
+    snowflake.setAttribute("aria-hidden", "true");
+    snowflake.style.left = Math.random() * 100 + "vw";
+    snowflake.style.fontSize = Math.random() * 10 + 10 + "px";
+    snowflake.style.animationDuration = lifetime / 1000 + "s";
+    snowflake.style.opacity = Math.random() * 0.45 + 0.35;
 
-  snow.innerHTML = "❄";
+    snowContainer.appendChild(snowflake);
+    window.setTimeout(() => snowflake.remove(), lifetime);
+  }
 
-  // Posisi salju secara acak
-  snow.style.left = Math.random() * 100 + "vw";
-
-  // Ukuran salju
-  snow.style.fontSize = Math.random() * 15 + 10 + "px";
-
-  // Kecepatan salju
-  snow.style.animationDuration = Math.random() * 5 + 5 + "s";
-
-  // Transparansi salju
-  snow.style.opacity = Math.random();
-
-  snowContainer.appendChild(snow);
-
-  // Menghapus salju setelah animasi selesai
-  setTimeout(() => {
-    snow.remove();
-  }, 10000);
+  window.setInterval(createSnowflake, 650);
 }
 
-// Membuat salju terus turun
-
-setInterval(createSnowflake, 400);
-
-// ===================================
-// BUTTON EXPLORE MY STORY
-// ===================================
-
 function exploreStory() {
-  document.getElementById("about").scrollIntoView({
-    behavior: "smooth",
+  document.getElementById("about")?.scrollIntoView({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
   });
 }
